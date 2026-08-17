@@ -9,6 +9,18 @@ const GROUND_COLOR = '#898781'
 const UNITED_STATES = 'United States'
 const ALL_COUNTRIES = 'All countries'
 
+// pointLabel is rendered via innerHTML by the underlying tooltip library, and
+// callsign/origin_country come from OpenSky's crowd-sourced feed - untrusted
+// third-party input. Escape before interpolating into the HTML string.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 function useContainerSize<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -206,7 +218,9 @@ export default function FlightGlobe() {
             pointRadius={0.25}
             pointLabel={(f) => {
               const flight = f as Flight
-              return `${flight.callsign || flight.icao24} · ${flight.origin_country}<br/>` +
+              const callsign = escapeHtml(flight.callsign || flight.icao24)
+              const country = escapeHtml(flight.origin_country)
+              return `${callsign} · ${country}<br/>` +
                 `altitude: ${flight.altitude_m != null ? Math.round(flight.altitude_m) + ' m' : '—'}<br/>` +
                 `speed: ${flight.velocity_mps != null ? Math.round(flight.velocity_mps) + ' m/s' : '—'}`
             }}

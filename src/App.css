@@ -4,15 +4,37 @@
   flex-grow: 1;
 }
 
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+
+.topnav-wordmark {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-h);
+}
+
 .hero {
-  padding: 96px 24px 64px;
+  padding: 72px 24px 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
 
   @media (max-width: 1024px) {
-    padding: 56px 20px 40px;
+    padding: 40px 20px 40px;
   }
 }
 
@@ -343,5 +365,199 @@ tr:last-child td {
 
   &:hover {
     background: var(--accent-hover);
+  }
+}
+
+.auth-placeholder {
+  width: 28px;
+  height: 28px;
+}
+
+.auth-signin {
+  border: none;
+  background: none;
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 14px;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--bg-subtle);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.auth-widget {
+  position: relative;
+}
+
+.auth-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.auth-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  min-width: 200px;
+  text-align: left;
+  z-index: 60;
+}
+
+.auth-menu-email {
+  font-size: 12px;
+  color: var(--text);
+  padding: 6px 10px 10px;
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+
+.auth-menu button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-h);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bg-subtle);
+  }
+}
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 20px;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.auth-modal {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 40px 32px 32px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: var(--shadow);
+  position: relative;
+  text-align: center;
+  box-sizing: border-box;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.auth-modal-subtitle {
+  font-size: 14px;
+  color: var(--text);
+  margin: 8px 0 28px;
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--border);
+  }
+}
+
+.auth-field {
+  display: block;
+  text-align: left;
+  margin-bottom: 16px;
+
+  span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+}
+
+.auth-switch {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 20px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
   }
 }

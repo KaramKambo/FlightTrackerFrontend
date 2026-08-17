@@ -9,6 +9,7 @@
   --accent-hover: #0077ed;
   --accent-bg: rgba(0, 113, 227, 0.08);
   --accent-border: rgba(0, 113, 227, 0.4);
+  --nav-bg: rgba(255, 255, 255, 0.8);
   --shadow:
     rgba(0, 0, 0, 0.08) 0 20px 40px -12px, rgba(0, 0, 0, 0.06) 0 4px 12px -4px;
 
@@ -44,6 +45,7 @@
     --accent-hover: #47a2ff;
     --accent-bg: rgba(41, 151, 255, 0.12);
     --accent-border: rgba(41, 151, 255, 0.4);
+    --nav-bg: rgba(0, 0, 0, 0.8);
     --shadow:
       rgba(0, 0, 0, 0.5) 0 20px 40px -12px, rgba(0, 0, 0, 0.35) 0 4px 12px -4px;
   }

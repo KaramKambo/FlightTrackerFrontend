@@ -2,6 +2,7 @@ import { useState, type SyntheticEvent } from 'react'
 import { getDepartures, type Departure } from './api/flights'
 import { AIRPORTS } from './data/airports'
 import FlightGlobe from './FlightGlobe'
+import AuthWidget from './AuthWidget'
 import './App.css'
 
 function todayLocalDate(): string {
@@ -41,6 +42,11 @@ function App() {
 
   return (
     <div className="page">
+      <nav className="topnav">
+        <span className="topnav-wordmark">Flight Tracker</span>
+        <AuthWidget />
+      </nav>
+
       <header className="hero">
         <span className="eyebrow">Flight Tracker</span>
         <h1>Where did it leave from?</h1>
